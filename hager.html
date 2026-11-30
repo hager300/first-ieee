@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hager Mohamed — Front-End Web Developer & Web Designer</title>
+  <meta name="description" content="Personal portfolio of Hager Mohamed — Front-End Web Developer & Web Designer." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #08090D;
+      color: #E5E7EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinOrbitReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+    .orbit-cw { animation: spinOrbit 20s linear infinite; }
+    .orbit-ccw { animation: spinOrbitReverse 26s linear infinite; }
+    .float-gentle { animation: floatGentle 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-cw, .orbit-ccw, .float-gentle, .pulse-glow { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#8B5CF6]/35 selection:text-white">
+
+  <!-- Custom Luxury Cursor (Desktop) -->
+  <div id="custom-cursor" class="hidden lg:block pointer-events-none fixed inset-0 z-[9999]" aria-hidden="true">
+    <div id="cursor-dot" class="fixed top-0 left-0 -ml-1 -mt-1 w-2 h-2 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]"></div>
+    <div id="cursor-ring" class="fixed top-0 left-0 -ml-5 -mt-5 w-10 h-10 rounded-full border border-[#E5E7EB]/40 transition-all duration-200"></div>
+  </div>
+
+  <!-- Ambient Grid & Violet Lighting -->
+  <div class="fixed inset-0 pointer-events-none -z-10"
+    style="background-image: radial-gradient(circle at 18% 15%, rgba(139, 92, 246, 0.14), transparent 38%), radial-gradient(circle at 82% 28%, rgba(124, 58, 237, 0.12), transparent 42%), linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;">
+  </div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="rounded-2xl px-5 py-3.5 flex items-center justify-between bg-[#11131A]/90 backdrop-blur-xl border border-[#8B5CF6]/30 shadow-2xl">
+        <a href="#home" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] p-[1px]">
+            <div class="w-full h-full rounded-[11px] bg-[#08090D] flex items-center justify-center font-display font-bold text-sm text-[#8B5CF6]">HM</div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base tracking-wide text-white block leading-none">HAGER MOHAMED</span>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-[#8B5CF6] uppercase">Front-End Dev</span>
+          </div>
+        </a>
+
+        <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#9CA3AF]">
+          <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="#projects" class="hover:text-white transition-colors">Projects</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="#skills" class="hover:text-white transition-colors">Skills</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+          <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-xs font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(139,92,246,0.45)]">
+            <span>Let's Talk</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-[#E5E7EB]">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="hidden lg:hidden mt-2 rounded-2xl bg-[#11131A]/95 backdrop-blur-xl border border-[#8B5CF6]/30 p-5 space-y-2">
+        <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">Home</a>
+        <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">Featured Projects</a>
+        <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">About Me</a>
+        <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">Skills</a>
+        <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">Services</a>
+        <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#8B5CF6]/15">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-32 pb-20 lg:pt-36 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#11131A]/90 border border-[#8B5CF6]/35">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-mono text-xs text-[#E5E7EB]">Available for Front-End Roles &amp; Freelance Projects</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-6xl xl:text-[66px] leading-[1.06] tracking-tight text-white">
+              HELLO, I'M
+              <span class="block bg-gradient-to-r from-[#E5E7EB] via-[#C4B5FD] to-[#8B5CF6] bg-clip-text text-transparent">
+                HAGER MOHAMED
+              </span>
+            </h1>
+
+            <div class="space-y-1">
+              <p class="font-display text-xl sm:text-2xl font-bold text-[#E5E7EB]">Front-End Web Developer</p>
+              <p class="font-mono text-base sm:text-lg text-[#8B5CF6] min-h-[28px]">
+                &gt; <span id="typed-role">Front-End Developer</span><span class="inline-block w-2 h-5 bg-[#8B5CF6] ml-1 align-middle animate-pulse"></span>
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg text-[#9CA3AF] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              I build modern, responsive, and interactive websites that transform ideas into beautiful digital experiences.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-3 shadow-[0_12px_32px_-6px_rgba(139,92,246,0.6)] hover:-translate-y-1 transition-all">
+                <span>Explore My Work</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#11131A]/85 border border-white/15 hover:border-[#8B5CF6] text-[#E5E7EB] font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-3 hover:-translate-y-1 transition-all">
+                <span>Let's Talk</span>
+                <i data-lucide="send" class="w-4 h-4 text-[#8B5CF6]"></i>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-center lg:justify-start gap-4 pt-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#9CA3AF]">Socials</span>
+              <a href="https://github.com/hager300" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                class="w-12 h-12 rounded-2xl bg-[#11131A] border border-white/15 hover:border-[#8B5CF6] flex items-center justify-center text-[#E5E7EB] hover:text-[#8B5CF6] transition-all">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a id="hero-linkedin-link" href="https://www.linkedin.com/in/hager-mohamed-b59318387?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                class="w-12 h-12 rounded-2xl bg-[#11131A] border border-white/15 hover:border-[#8B5CF6] flex items-center justify-center text-[#E5E7EB] hover:text-[#8B5CF6] transition-all">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </a>
+              <a id="hero-email-link" href="mailto:hagerelkelany606@gmail.com" aria-label="Email"
+                class="w-12 h-12 rounded-2xl bg-[#11131A] border border-white/15 hover:border-[#8B5CF6] flex items-center justify-center text-[#E5E7EB] hover:text-[#8B5CF6] transition-all">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Dedicated Personal Photo Area with Animated Frame -->
+          <div class="lg:col-span-5 flex flex-col items-center order-1 lg:order-2">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[390px] lg:h-[390px] flex items-center justify-center float-gentle">
+              <div class="absolute -inset-6 rounded-full bg-[#8B5CF6]/25 blur-3xl pointer-events-none"></div>
+              <div class="absolute -inset-3 rounded-full border border-dashed border-[#8B5CF6]/55 orbit-cw pointer-events-none"></div>
+              <div class="absolute -inset-6 rounded-full border border-purple-400/20 orbit-ccw pointer-events-none"></div>
+
+              <div class="relative w-full h-full rounded-[2.25rem] p-[3px] bg-gradient-to-br from-[#8B5CF6] via-purple-400/50 to-[#11131A] shadow-[0_0_50px_rgba(139,92,246,0.3)]">
+                <div id="portrait-box" role="button" tabindex="0" aria-label="Upload your personal photo"
+                  class="relative w-full h-full rounded-[2.1rem] bg-[#11131A] overflow-hidden flex flex-col items-center justify-center text-center cursor-pointer group">
+                  <img id="portrait-img" src="" alt="Hager Mohamed Portrait" class="hidden w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                  <div id="portrait-placeholder" class="p-8 flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/45 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <i data-lucide="camera" class="w-9 h-9 text-[#8B5CF6]"></i>
+                    </div>
+                    <p class="font-display font-bold text-lg text-white">Your Personal Photo</p>
+                    <p class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 max-w-[220px]">
+                      Click here to upload and preview your own personal photo.
+                    </p>
+                    <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-xs font-mono text-purple-200 group-hover:bg-[#8B5CF6] group-hover:text-white transition-colors">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      <span>
+                        <img src="./photo_2026-11-30_21-59-40.jpg" alt="">
+                      </span>
+                    </span>
+                  </div>
+                  <input id="portrait-input" type="file" accept="image/*" class="hidden" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sophisticated Text-Only About Me Section -->
+    <section id="about" class="py-24 lg:py-32 border-t border-white/10 relative overflow-hidden">
+      <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[520px] h-[320px] rounded-full bg-[#8B5CF6]/12 blur-[140px] pointer-events-none pulse-glow"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal space-y-8">
+        <div>
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.28em] text-[#8B5CF6] mb-3">
+            02 // ABOUT ME
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+            Passionate About Clean Code &amp;
+            <span class="bg-gradient-to-r from-[#8B5CF6] to-[#C4B5FD] bg-clip-text text-transparent">
+              Modern Web Experiences
+            </span>
+          </h2>
+        </div>
+
+        <!-- Interactive Tab Switcher -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-[#11131A] border border-white/10 gap-1">
+          <button type="button" data-about-tab="story" class="about-tab-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#8B5CF6] text-white transition-all cursor-pointer">
+            My Story
+          </button>
+          <button type="button" data-about-tab="approach" class="about-tab-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#9CA3AF] hover:text-white transition-all cursor-pointer">
+            My Approach
+          </button>
+          <button type="button" data-about-tab="focus" class="about-tab-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#9CA3AF] hover:text-white transition-all cursor-pointer">
+            Core Focus
+          </button>
+        </div>
+
+        <!-- Editorial Text Card -->
+        <div class="rounded-3xl bg-[#11131A]/85 backdrop-blur-xl border border-[#8B5CF6]/25 p-8 sm:p-11 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] text-left sm:text-center">
+          <div id="about-panel-story" class="about-panel space-y-4">
+            <p class="text-lg sm:text-2xl text-[#E5E7EB] leading-relaxed font-normal">
+              "I'm <span class="text-[#8B5CF6] font-semibold">Hager Mohamed</span>, a passionate Front-End Web Developer who enjoys building modern websites with clean code, creative ideas, and interactive experiences. I focus on responsive layouts and creating websites that work beautifully across all devices."
+            </p>
+          </div>
+
+          <div id="about-panel-approach" class="about-panel hidden space-y-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Design Precision Meets Structured Code</h3>
+            <p class="text-base sm:text-lg text-[#9CA3AF] leading-relaxed">
+              Every interface starts with clear visual hierarchy, readable typography, and fluid CSS layouts—ensuring seamless performance from small mobile screens up to wide desktop monitors.
+            </p>
+          </div>
+
+          <div id="about-panel-focus" class="about-panel hidden space-y-3">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Interactive &amp; User-Centered Interfaces</h3>
+            <p class="text-base sm:text-lg text-[#9CA3AF] leading-relaxed">
+              From restaurant and fashion websites to modern online stores, I craft engaging hover animations, clean navigation flows, and accessible front-end components.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left pt-2">
+          <div class="p-6 rounded-2xl bg-[#11131A]/80 border border-white/10 hover:border-[#8B5CF6]/60 hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Clean Code</h3>
+            <p class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Semantic HTML5, organized CSS3 &amp; interactive JS.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#11131A]/80 border border-white/10 hover:border-[#8B5CF6]/60 hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center mb-4">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Creative Ideas</h3>
+            <p class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Modern aesthetics, smooth motion &amp; refined UI.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#11131A]/80 border border-white/10 hover:border-[#8B5CF6]/60 hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center mb-4">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Responsive Design</h3>
+            <p class="text-xs sm:text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">Flawless adaptation across mobile, tablet &amp; desktop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <span class="inline-block font-mono text-xs uppercase tracking-[0.28em] text-[#8B5CF6] mb-3">
+              01 // FEATURED PROJECTS — MY REAL WORK
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+              Selected <span class="bg-gradient-to-r from-[#8B5CF6] to-[#C4B5FD] bg-clip-text text-transparent">Websites</span> &amp; Builds
+            </h2>
+          </div>
+
+          <!-- Interactive Project Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)] cursor-pointer transition-all">
+              All Projects
+            </button>
+            <button type="button" data-filter="live" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#11131A] text-[#9CA3AF] border border-white/10 hover:border-[#8B5CF6]/50 hover:text-white cursor-pointer transition-all">
+              Real Live Work (4)
+            </button>
+            <button type="button" data-filter="future" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#11131A] text-[#9CA3AF] border border-white/10 hover:border-[#8B5CF6]/50 hover:text-white cursor-pointer transition-all">
+              Future Slots
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.28em] text-[#8B5CF6] mb-3">03 // SKILLS &amp; TECHNOLOGIES</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">Technical <span class="text-[#8B5CF6]">Stack</span></h2>
+        </div>
+        <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.28em] text-[#8B5CF6] mb-3">04 // SERVICES</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">What I <span class="text-[#8B5CF6]">Deliver</span></h2>
+        </div>
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.28em] text-[#8B5CF6]">05 // CONTACT</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">Let's Work Together</h2>
+          <p class="text-sm text-[#9CA3AF] leading-relaxed">
+            Connect with me directly via Email, LinkedIn, or GitHub, or send a message using the form.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <!-- Email Link -->
+            <a id="contact-email-card" href="mailto:hagerelkelany606@gmail.com"
+              class="flex items-center justify-between p-4 rounded-2xl bg-[#11131A] border border-white/10 hover:border-[#8B5CF6] transition-colors group">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <span class="block font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">Email</span>
+                  <span id="contact-email-text" class="font-mono text-sm text-white truncate block">hagerelkelany606@gmail.com</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#8B5CF6] shrink-0"></i>
+            </a>
+
+            <!-- LinkedIn Link -->
+            <a id="contact-linkedin-card" href="https://www.linkedin.com/in/hager-mohamed-b59318387?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 rounded-2xl bg-[#11131A] border border-white/10 hover:border-[#8B5CF6] transition-colors group">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center shrink-0">
+                  <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <span class="block font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">LinkedIn</span>
+                  <span id="contact-linkedin-text" class="font-mono text-sm text-white truncate block">linkedin.com/in/hager-mohamed-b59318387</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#8B5CF6] shrink-0"></i>
+            </a>
+
+            <!-- GitHub Link -->
+            <a href="https://github.com/hager300" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 rounded-2xl bg-[#11131A] border border-white/10 hover:border-[#8B5CF6] transition-colors group">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center shrink-0">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <span class="block font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">GitHub</span>
+                  <span class="font-mono text-sm text-white truncate block">github.com/hager300</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#8B5CF6] shrink-0"></i>
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 rounded-3xl bg-[#11131A]/85 border border-white/10 p-7 sm:p-9 space-y-4 reveal">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" id="c-name" required placeholder="Name" class="w-full px-4 py-3.5 rounded-xl bg-[#08090D] border border-white/15 focus:border-[#8B5CF6] focus:outline-none text-sm text-white" />
+            <input type="email" id="c-email" required placeholder="Email" class="w-full px-4 py-3.5 rounded-xl bg-[#08090D] border border-white/15 focus:border-[#8B5CF6] focus:outline-none text-sm text-white" />
+          </div>
+          <input type="text" id="c-subject" required placeholder="Subject" class="w-full px-4 py-3.5 rounded-xl bg-[#08090D] border border-white/15 focus:border-[#8B5CF6] focus:outline-none text-sm text-white" />
+          <textarea id="c-message" rows="4" required placeholder="Message" class="w-full px-4 py-3.5 rounded-xl bg-[#08090D] border border-white/15 focus:border-[#8B5CF6] focus:outline-none text-sm text-white resize-none"></textarea>
+          <button type="submit" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-sm font-bold uppercase tracking-wider shadow-[0_12px_32px_-6px_rgba(139,92,246,0.6)] cursor-pointer">
+            Send Message
+          </button>
+          <p id="form-status" class="hidden text-sm text-emerald-300 pt-2"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-[#9CA3AF]">
+    &copy; <span id="year"></span> Hager Mohamed — Front-End Web Developer &amp; Web Designer.
+  </footer>
+
+  <!-- Interactive Project Preview Modal (Desktop & Mobile Switcher) -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-[#08090D]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div id="project-modal-card" class="bg-[#11131A] border border-[#8B5CF6]/45 rounded-3xl max-w-4xl w-full overflow-hidden shadow-[0_0_80px_rgba(139,92,246,0.28)] my-auto">
+      <div class="px-6 py-4 bg-[#0B0D13] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="modal-number" class="px-3 py-1 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 font-mono text-xs text-[#C4B5FD]">PROJECT 01</span>
+          <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-white">Project Title</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-xl bg-[#08090D] p-1 border border-white/10">
+            <button type="button" id="view-desktop-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#8B5CF6] text-white cursor-pointer">Desktop</button>
+            <button type="button" id="view-mobile-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#9CA3AF] hover:text-white cursor-pointer">Mobile</button>
+          </div>
+          <button type="button" id="close-modal-btn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#8B5CF6] text-white flex items-center justify-center cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 bg-[#08090D] border-b border-white/10 flex items-center justify-center">
+        <div id="modal-preview-frame" class="w-full rounded-2xl overflow-hidden border border-white/15 transition-all duration-300">
+          <img id="modal-image" src="" alt="Project Preview" class="w-full aspect-[16/9] object-cover" />
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <p id="modal-desc" class="text-sm sm:text-base text-[#E5E7EB] leading-relaxed"></p>
+        <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+        <div class="pt-3 border-t border-white/10 flex flex-wrap gap-3">
+          <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-xs font-bold uppercase tracking-wider">
+            <span>Launch Live Demo</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top"
+    class="hidden fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white items-center justify-center shadow-[0_0_25px_rgba(139,92,246,0.55)] hover:-translate-y-1 transition-all cursor-pointer">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <script>
+    /**
+     * =========================================================================
+     * EDIT YOUR EMAIL & LINKEDIN HERE (مكان واحد لتعديل الإيميل و LinkedIn)
+     * =========================================================================
+     */
+    const CONTACT_INFO = {
+      email: 'hagerelkelany606@gmail.com',
+      linkedinUrl: 'https://www.linkedin.com/in/hager-mohamed-b59318387?utm_source=share_via&utm_content=profile&utm_medium=member_android'
+    };
+
+    /**
+     * =========================================================================
+     * EDITABLE PROJECTS DATA ARRAY
+     * =========================================================================
+     */
+    const PROJECTS = [
+      {
+        number: '01',
+        title: 'Ice Cream Website',
+        type: 'live',
+        description: 'A creative and responsive ice cream website with an attractive visual layout.',
+        liveDemoUrl: 'https://hager300.github.io/Ice-Cream-/',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+        wide: true
+      },
+      {
+        number: '02',
+        title: 'Fashion Website',
+        type: 'live',
+        description: 'A modern fashion website featuring an elegant layout and responsive design.',
+        liveDemoUrl: 'https://hager300.github.io/fashion-/',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+        wide: false
+      },
+      {
+        number: '03',
+        title: 'Deeplight Restaurant Website',
+        type: 'live',
+        description: 'A modern restaurant website designed to showcase food, restaurant information, and an elegant browsing experience.',
+        liveDemoUrl: 'https://hager300.github.io/restaurant/',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+        wide: false
+      },
+      {
+        number: '04',
+        title: 'Clothing Store Website',
+        type: 'live',
+        description: 'A stylish clothing store website with a modern shopping-inspired interface and responsive layout.',
+        liveDemoUrl: 'https://hager300.github.io/clothing-store/',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+        wide: true
+      },
+      {
+        number: '05',
+        title: 'Future Project Slot — 05',
+        type: 'future',
+        description: 'Dedicated slot ready for your next website. Edit the PROJECTS array in index.html anytime.',
+        liveDemoUrl: '',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
+        wide: true
+      },
+      {
+        number: '06',
+        title: 'Future Project Slot — 06',
+        type: 'future',
+        description: 'Dedicated slot ready for your next interactive web project or landing page.',
+        liveDemoUrl: '',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript'],
+        wide: false
+      },
+      {
+        number: '07',
+        title: 'Future Project Slot — 07',
+        type: 'future',
+        description: 'Dedicated slot ready for an upcoming responsive web interface.',
+        liveDemoUrl: '',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript'],
+        wide: false
+      },
+      {
+        number: '08',
+        title: 'Future Project Slot — 08',
+        type: 'future',
+        description: 'Dedicated slot ready for an upcoming creative developer build.',
+        liveDemoUrl: '',
+        githubRepoUrl: '',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Git & GitHub'],
+        wide: true
+      }
+    ];
+
+    const SKILLS = [
+      { name: 'HTML5', icon: 'code-2', tag: 'Semantic Markup' },
+      { name: 'CSS3', icon: 'palette', tag: 'Modern Styling' },
+      { name: 'JavaScript', icon: 'terminal', tag: 'Interactive UI' },
+      { name: 'Bootstrap', icon: 'layers', tag: 'Grid & Components' },
+      { name: 'Tailwind CSS', icon: 'sparkles', tag: 'Utility Design' },
+      { name: 'Responsive Web Design', icon: 'smartphone', tag: 'All Devices' },
+      { name: 'Git', icon: 'git-branch', tag: 'Version Control' },
+      { name: 'GitHub', icon: 'github', tag: 'Hosting & Repos' }
+    ];
+
+    const SERVICES = [
+      { title: 'Front-End Development', desc: 'Clean, semantic, and interactive websites built with modern HTML5, CSS3, and JavaScript.', icon: 'code-2' },
+      { title: 'Responsive Website Development', desc: 'Fluid layouts that adapt seamlessly across mobile phones, tablets, and desktop screens.', icon: 'monitor' },
+      { title: 'Landing Page Development', desc: 'High-impact, visually engaging landing pages crafted with clear hierarchy and smooth animations.', icon: 'rocket' },
+      { title: 'Modern Website Creation', desc: 'Complete multi-section websites for restaurants, fashion brands, stores, and portfolios.', icon: 'globe' },
+      { title: 'Website Customization', desc: 'Upgrading existing websites with fresh styling, responsiveness, and interactive UI polish.', icon: 'wrench' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Render Projects with Filter Support
+      const projectsGrid = document.getElementById('projects-grid');
+      function renderProjects(filter = 'all') {
+        const filtered = PROJECTS.filter(p => filter === 'all' ? true : p.type === filter);
+        projectsGrid.innerHTML = filtered.map((p, idx) => `
+          <article class="${p.wide ? 'lg:col-span-7' : 'lg:col-span-5'} group rounded-3xl bg-[#11131A]/85 border border-white/10 hover:border-[#8B5CF6]/70 overflow-hidden flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-15px_rgba(139,92,246,0.32)]">
+            <div>
+              <div class="px-4 py-3 flex items-center justify-between border-b border-white/10 bg-[#0E1017]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-[#9CA3AF] truncate max-w-[220px]">${p.liveDemoUrl ? p.liveDemoUrl.replace(/^https?:\/\//, '') : 'upcoming-slot'}</span>
+                <span class="font-mono text-xs text-[#8B5CF6]">#${p.number}</span>
+              </div>
+              <div data-inspect="${p.number}" class="inspect-trigger relative aspect-[16/10] overflow-hidden bg-[#08090D] cursor-pointer">
+                <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-[#08090D]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-full bg-[#08090D]/90 border border-[#8B5CF6] text-xs font-semibold text-white">Click to Inspect Preview</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display font-bold text-2xl text-white mb-2">${p.title}</h3>
+                <p class="text-sm text-[#9CA3AF] leading-relaxed mb-4">${p.description}</p>
+                <div class="flex flex-wrap gap-2">
+                  ${p.tech.map(t => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-[#8B5CF6]/10 text-purple-200 border border-[#8B5CF6]/25">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-4 border-t border-white/10 flex items-center gap-3">
+              ${p.liveDemoUrl
+                ? `<a href="${p.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-xs sm:text-sm font-semibold"><span>Live Preview</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+                : `<span class="flex-1 text-center px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-[#9CA3AF]">Editable Future Slot</span>`
+              }
+              <button type="button" data-inspect="${p.number}" class="inspect-trigger p-3 rounded-xl bg-white/5 hover:bg-[#8B5CF6]/20 border border-white/15 hover:border-[#8B5CF6] text-[#E5E7EB] cursor-pointer" title="Desktop & Mobile Preview">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `).join('');
+        if (window.lucide) window.lucide.createIcons();
+      }
+      renderProjects('all');
+
+      // Filter Buttons Interaction
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#11131A] text-[#9CA3AF] border border-white/10 hover:border-[#8B5CF6]/50 hover:text-white cursor-pointer transition-all';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)] cursor-pointer transition-all';
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      // Project Preview Modal Interaction (Desktop & Mobile)
+      const modal = document.getElementById('project-modal');
+      const previewFrame = document.getElementById('modal-preview-frame');
+      const modalImage = document.getElementById('modal-image');
+      const viewDesktopBtn = document.getElementById('view-desktop-btn');
+      const viewMobileBtn = document.getElementById('view-mobile-btn');
+
+      projectsGrid.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.inspect-trigger');
+        if (!trigger) return;
+        const proj = PROJECTS.find(item => item.number === trigger.dataset.inspect);
+        if (!proj) return;
+
+        document.getElementById('modal-number').textContent = `PROJECT ${proj.number}`;
+        document.getElementById('modal-title').textContent = proj.title;
+        document.getElementById('modal-desc').textContent = proj.description;
+        modalImage.src = proj.image;
+        document.getElementById('modal-tech').innerHTML = proj.tech
+          .map(t => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-[#8B5CF6]/15 text-purple-200 border border-[#8B5CF6]/30">${t}</span>`)
+          .join('');
+        const liveLink = document.getElementById('modal-live-link');
+        if (proj.liveDemoUrl) {
+          liveLink.href = proj.liveDemoUrl;
+          liveLink.classList.remove('hidden');
+        } else {
+          liveLink.classList.add('hidden');
+        }
+        setViewport('desktop');
+        modal.classList.remove('hidden');
+      });
+
+      function setViewport(mode) {
+        if (mode === 'mobile') {
+          previewFrame.className = 'w-[280px] rounded-[2rem] p-2 bg-[#11131A] border-2 border-[#8B5CF6] transition-all duration-300';
+          modalImage.className = 'w-full aspect-[9/16] rounded-[1.4rem] object-cover';
+          viewMobileBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#8B5CF6] text-white cursor-pointer';
+          viewDesktopBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#9CA3AF] hover:text-white cursor-pointer';
+        } else {
+          previewFrame.className = 'w-full rounded-2xl overflow-hidden border border-white/15 transition-all duration-300';
+          modalImage.className = 'w-full aspect-[16/9] object-cover';
+          viewDesktopBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#8B5CF6] text-white cursor-pointer';
+          viewMobileBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#9CA3AF] hover:text-white cursor-pointer';
+        }
+      }
+      viewDesktopBtn.addEventListener('click', () => setViewport('desktop'));
+      viewMobileBtn.addEventListener('click', () => setViewport('mobile'));
+      document.getElementById('close-modal-btn').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      // About Section Interactive Tabs
+      document.querySelectorAll('.about-tab-btn').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          document.querySelectorAll('.about-tab-btn').forEach(b => {
+            b.className = 'about-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-[#9CA3AF] hover:text-white transition-all cursor-pointer';
+          });
+          tabBtn.className = 'about-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#8B5CF6] text-white transition-all cursor-pointer';
+          document.querySelectorAll('.about-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`about-panel-${tabBtn.dataset.aboutTab}`).classList.remove('hidden');
+        });
+      });
+
+      // Render Skills & Services with Icons
+      document.getElementById('skills-grid').innerHTML = SKILLS.map(s => `
+        <div class="rounded-2xl bg-[#11131A]/85 border border-white/10 hover:border-[#8B5CF6] p-6 transition-all hover:-translate-y-1.5 group">
+          <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/35 flex items-center justify-center text-[#8B5CF6] mb-4 group-hover:bg-[#8B5CF6] group-hover:text-white transition-colors">
+            <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+          </div>
+          <span class="block font-mono text-[11px] uppercase text-[#8B5CF6] mb-1">${s.tag}</span>
+          <h3 class="font-display font-bold text-lg text-white">${s.name}</h3>
+        </div>
+      `).join('');
+
+      document.getElementById('services-grid').innerHTML = SERVICES.map((srv, i) => `
+        <div class="rounded-3xl bg-[#11131A]/85 border border-white/10 hover:border-[#8B5CF6] p-7 transition-all hover:-translate-y-1.5 group">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/35 flex items-center justify-center text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white transition-colors">
+              <i data-lucide="${srv.icon}" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-xs text-[#9CA3AF]">0${i + 1}</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">${srv.title}</h3>
+          <p class="text-sm text-[#9CA3AF] leading-relaxed">${srv.desc}</p>
+        </div>
+      `).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+
+      // Apply Editable Email & LinkedIn Links
+      const emailCard = document.getElementById('contact-email-card');
+      const emailText = document.getElementById('contact-email-text');
+      const heroEmail = document.getElementById('hero-email-link');
+      if (emailCard && emailText) {
+        emailCard.href = `mailto:${CONTACT_INFO.email}`;
+        emailText.textContent = CONTACT_INFO.email;
+      }
+      if (heroEmail) heroEmail.href = `mailto:${CONTACT_INFO.email}`;
+
+      const linkedinCard = document.getElementById('contact-linkedin-card');
+      const linkedinText = document.getElementById('contact-linkedin-text');
+      const heroLinkedin = document.getElementById('hero-linkedin-link');
+      if (linkedinCard && linkedinText) {
+        linkedinCard.href = CONTACT_INFO.linkedinUrl;
+        linkedinText.textContent = CONTACT_INFO.linkedinUrl.split('?')[0].replace(/^https?:\/\/(www\.)?/, '');
+      }
+      if (heroLinkedin) heroLinkedin.href = CONTACT_INFO.linkedinUrl;
+
+      // Portrait Upload (Hero Section)
+      const portraitBox = document.getElementById('portrait-box');
+      const portraitInput = document.getElementById('portrait-input');
+      const portraitImg = document.getElementById('portrait-img');
+      const portraitPlaceholder = document.getElementById('portrait-placeholder');
+
+      function applyPortrait(src) {
+        if (!src) return;
+        portraitImg.src = src;
+        portraitImg.classList.remove('hidden');
+        portraitPlaceholder.classList.add('hidden');
+      }
+
+      applyPortrait(localStorage.getItem('hager_portrait'));
+      portraitBox.addEventListener('click', () => portraitInput.click());
+      portraitInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          applyPortrait(ev.target.result);
+          try { localStorage.setItem('hager_portrait', ev.target.result); } catch (err) {}
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Typing Animation in Hero
+      const typedEl = document.getElementById('typed-role');
+      const roles = ['Front-End Developer', 'Web Designer', 'Responsive UI Developer'];
+      let rIdx = 0, cIdx = roles[0].length, deleting = true;
+      setInterval(() => {
+        const word = roles[rIdx];
+        if (deleting) {
+          cIdx--;
+          if (cIdx <= 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; }
+        } else {
+          cIdx++;
+          if (cIdx >= word.length) { deleting = true; }
+        }
+        typedEl.textContent = word.slice(0, cIdx);
+      }, 130);
+
+      // Custom Luxury Desktop Cursor
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        window.addEventListener('mousemove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+          const isHover = e.target.closest('a, button, input, textarea, .cursor-pointer');
+          ring.style.width = isHover ? '52px' : '40px';
+          ring.style.height = isHover ? '52px' : '40px';
+          ring.style.marginLeft = isHover ? '-26px' : '-20px';
+          ring.style.marginTop = isHover ? '-26px' : '-20px';
+          ring.style.borderColor = isHover ? '#8B5CF6' : 'rgba(229,231,235,0.4)';
+        }, { passive: true });
+        (function animateCursor() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+          requestAnimationFrame(animateCursor);
+        })();
+      }
+
+      // Back to Top Button
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          backToTop.classList.remove('hidden');
+          backToTop.classList.add('flex');
+        } else {
+          backToTop.classList.add('hidden');
+          backToTop.classList.remove('flex');
+        }
+      }, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Mobile Menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // Reveal on Scroll
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+      // Contact Form
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = document.getElementById('form-status');
+        status.textContent = 'Thank you! Your message has been received.';
+        status.classList.remove('hidden');
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
